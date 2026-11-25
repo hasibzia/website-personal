@@ -4,51 +4,53 @@ import { RESEARCH_ITEMS } from '../data/portfolioData';
 
 export const ResearchSection: React.FC = () => {
   return (
-    <section id="research" className="py-20 md:py-28 border-b border-white/20">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="research" className="bg-[#FAF7F2] text-[#111116] py-20 md:py-28 border-b-2 border-[#111116]">
+      <div className="max-w-7xl mx-auto px-6">
         
-        {/* Section Heading: Research only */}
+        {/* Section Heading */}
         <div className="mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111116]">
             Research
           </h2>
         </div>
 
-        {/* Clean, Uncluttered Research Card */}
+        {/* High-Contrast Cobalt Research Card */}
         <div className="space-y-6">
           {RESEARCH_ITEMS.map((item) => (
             <div
               key={item.id}
-              className="glass-card-pop relative p-8 rounded-2xl flex flex-col justify-between"
+              className="rounded-2xl bg-[#1E4EE0] text-white border-2 border-[#111116] shadow-[8px_8px_0px_#111116] p-8 sm:p-10 flex flex-col justify-between"
             >
-              <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-
               <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+                <div className="text-xs font-mono font-bold text-[#D2FD51] mb-3">
+                  {item.venue} · {item.year}
+                </div>
+
+                <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
                   {item.title}
                 </h3>
 
-                <p className="text-base text-white/90 font-medium mb-4">
+                <p className="text-base sm:text-lg text-[#D2FD51] font-bold mb-5">
                   {item.subtitle}
                 </p>
 
-                <p className="text-sm sm:text-base text-neutral-100 leading-relaxed font-normal mb-8 max-w-3xl">
+                <p className="text-sm sm:text-base text-white/90 leading-relaxed font-normal mb-8 max-w-3xl">
                   {item.summary}
                 </p>
               </div>
 
-              {/* Action Buttons: Notion Research Paper & Presentation */}
-              <div className="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
-                <span className="text-xs font-semibold text-white/80">
-                  {item.venue} · {item.year}
+              {/* Action Buttons: Notion Paper & Canva Presentation */}
+              <div className="pt-6 border-t border-white/25 flex flex-wrap items-center justify-between gap-4">
+                <span className="text-xs font-mono font-semibold text-white/85">
+                  Primary Economic Research
                 </span>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={item.notionUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-black bg-white hover:bg-neutral-200 rounded-xl transition-colors shadow-md"
+                    className="vibrant-btn-primary flex items-center gap-2 px-5 py-2.5 text-xs font-extrabold rounded-full whitespace-nowrap shrink-0"
                   >
                     <span>Read Paper on Notion</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -59,7 +61,7 @@ export const ResearchSection: React.FC = () => {
                       href={item.canvaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 rounded-xl transition-colors border border-white/25"
+                      className="flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-[#111116] bg-[#FAF7F2] hover:bg-white rounded-full transition-colors border-2 border-[#111116] shadow-[3px_3px_0px_#111116] whitespace-nowrap shrink-0"
                     >
                       <span>Canva Presentation</span>
                       <ExternalLink className="w-3.5 h-3.5" />

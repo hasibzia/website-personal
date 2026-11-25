@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Mail, Copy, Check, ExternalLink, Linkedin, Instagram, Github, Send } from 'lucide-react';
+import { X, Copy, Check, ExternalLink, Linkedin, Instagram, Github, Send } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface ContactModalProps {
@@ -50,60 +50,57 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-2xl animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#111116]/85 backdrop-blur-md"
       onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-lg rounded-2xl bg-neutral-950 border border-white/30 shadow-[0_25px_70px_rgba(0,0,0,0.98)] p-6 sm:p-8 overflow-hidden"
+        className="relative w-full max-w-lg rounded-2xl bg-[#FAF7F2] text-[#111116] border-2 border-[#111116] shadow-[10px_10px_0px_#D2FD51] p-6 sm:p-8 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Rim Gloss Light */}
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent" />
-
         {/* Close Button */}
         <button
           onClick={onClose}
           aria-label="Close contact dialog"
-          className="absolute top-5 right-5 p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-full text-[#111116] hover:bg-[#D2FD51] border-2 border-transparent hover:border-[#111116] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Header */}
-        <div className="text-xs font-bold text-white uppercase tracking-widest mb-1">
+        <div className="text-xs font-mono font-bold text-[#1E4EE0] uppercase tracking-widest mb-1">
           Direct Inquiries
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+        <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111116] mb-3">
           Get in Touch
         </h2>
         
         {PERSONAL_INFO.bio ? (
-          <p className="text-xs sm:text-sm text-neutral-100 leading-relaxed font-normal mb-6">
+          <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed font-normal mb-5">
             {PERSONAL_INFO.bio}
           </p>
         ) : null}
 
         {/* Primary Email Card with 1-Click Copy */}
-        <div className="p-4 rounded-xl glass-card-pop mb-6">
-          <div className="text-xs font-semibold text-white/80 mb-1">Direct Email Address</div>
+        <div className="p-4 rounded-xl bg-white border-2 border-[#111116] shadow-[4px_4px_0px_#111116] mb-6">
+          <div className="text-xs font-bold text-neutral-600 mb-1">Direct Email Address</div>
           <div className="flex items-center justify-between gap-3">
-            <span className="font-mono text-sm sm:text-base text-white select-all font-bold truncate">
+            <span className="font-mono text-sm sm:text-base text-[#111116] select-all font-bold truncate">
               {PERSONAL_INFO.email}
             </span>
 
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={handleCopyEmail}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 border border-white/30 rounded-lg transition-colors cursor-pointer shadow-sm"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold text-[#111116] bg-[#D2FD51] hover:bg-[#dcfe72] border-2 border-[#111116] rounded-lg transition-colors cursor-pointer"
                 title="Copy email to clipboard"
               >
-                {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-white" />}
+                {copiedEmail ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
               </button>
 
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="p-1.5 text-white bg-white/15 hover:bg-white/25 border border-white/30 rounded-lg transition-colors"
+                className="p-1.5 text-white bg-[#1E4EE0] hover:bg-[#3577F6] border-2 border-[#111116] rounded-lg transition-colors"
                 title="Open mail application"
               >
                 <ExternalLink className="w-4 h-4" />
@@ -114,15 +111,15 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
         {/* Social Accounts Strip */}
         <div className="mb-6">
-          <div className="text-xs font-bold text-white mb-2">Connect & Follow</div>
+          <div className="text-xs font-bold text-[#111116] mb-2">Connect & Follow</div>
           <div className="grid grid-cols-3 gap-2">
             <a
               href={PERSONAL_INFO.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 text-xs font-bold text-white transition-colors"
+              className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white hover:bg-[#D2FD51] border-2 border-[#111116] text-xs font-bold text-[#111116] transition-colors"
             >
-              <Linkedin className="w-4 h-4 text-white" />
+              <Linkedin className="w-4 h-4" />
               <span>LinkedIn</span>
             </a>
 
@@ -130,9 +127,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               href={PERSONAL_INFO.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 text-xs font-bold text-white transition-colors"
+              className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white hover:bg-[#D2FD51] border-2 border-[#111116] text-xs font-bold text-[#111116] transition-colors"
             >
-              <Instagram className="w-4 h-4 text-white" />
+              <Instagram className="w-4 h-4" />
               <span>Instagram</span>
             </a>
 
@@ -140,9 +137,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               href={PERSONAL_INFO.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 text-xs font-bold text-white transition-colors"
+              className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white hover:bg-[#D2FD51] border-2 border-[#111116] text-xs font-bold text-[#111116] transition-colors"
             >
-              <Github className="w-4 h-4 text-white" />
+              <Github className="w-4 h-4" />
               <span>GitHub</span>
             </a>
           </div>
@@ -150,7 +147,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
         {/* Quick Direct Note Form */}
         <form onSubmit={handleSendMessage} className="space-y-3">
-          <div className="text-xs font-bold text-white">Send a Quick Note</div>
+          <div className="text-xs font-bold text-[#111116]">Send a Quick Note</div>
           
           <div className="grid grid-cols-2 gap-2">
             <input
@@ -158,14 +155,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               placeholder="Your Name"
               value={senderName}
               onChange={(e) => setSenderName(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/50"
+              className="w-full px-3 py-2 rounded-lg bg-white border-2 border-[#111116] text-xs text-[#111116] placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#1E4EE0]"
             />
             <input
               type="email"
               placeholder="Your Email"
               value={senderEmail}
               onChange={(e) => setSenderEmail(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/50"
+              className="w-full px-3 py-2 rounded-lg bg-white border-2 border-[#111116] text-xs text-[#111116] placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#1E4EE0]"
             />
           </div>
 
@@ -174,7 +171,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             placeholder="Subject / Topic"
             value={senderSubject}
             onChange={(e) => setSenderSubject(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/50"
+            className="w-full px-3 py-2 rounded-lg bg-white border-2 border-[#111116] text-xs text-[#111116] placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#1E4EE0]"
           />
 
           <textarea
@@ -183,21 +180,21 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             required
             value={senderMessage}
             onChange={(e) => setSenderMessage(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/50 resize-none"
+            className="w-full px-3 py-2 rounded-lg bg-white border-2 border-[#111116] text-xs text-[#111116] placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#1E4EE0] resize-none"
           />
 
           <button
             type="submit"
-            className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-neutral-100 text-black font-extrabold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-[0_2px_15px_rgba(255,255,255,0.2)]"
+            className="vibrant-btn-primary w-full py-3 px-4 rounded-full font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer"
           >
             {messageSent ? (
               <>
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-4 h-4" />
                 <span>Launching Mail Client...</span>
               </>
             ) : (
               <>
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-4 h-4" />
                 <span>Dispatch Message</span>
               </>
             )}

@@ -9,28 +9,28 @@ export const BookReadingsSection: React.FC = () => {
     : SHELF_BOOKS.filter(b => b.status === activeTab);
 
   return (
-    <section id="readings" className="py-20 md:py-28 border-b border-white/20">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="readings" className="bg-[#1E4EE0] text-white py-20 md:py-28 border-b-2 border-[#111116]">
+      <div className="max-w-7xl mx-auto px-6">
         
-        {/* Header with Title and Filter Tabs */}
+        {/* Header with Title and White-Only Filter Tabs */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-2">
               Readings
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-mono">
+            <p className="text-xs sm:text-sm text-white/85 font-mono font-semibold">
               Library of Alexandria Shelf · {SHELF_BOOKS.length} Volumes
             </p>
           </div>
 
           {/* Reading & Finished Tabs in White Only */}
-          <div className="flex items-center gap-1.5 p-1 rounded-full bg-white/[0.06] border border-white/20 backdrop-blur-xl">
+          <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-[#111116] border-2 border-white/30">
             <button
               onClick={() => setActiveTab('all')}
-              className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
+              className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === 'all'
-                  ? 'bg-white text-black shadow-md'
-                  : 'text-white/80 hover:text-white'
+                  ? 'bg-white text-[#111116] shadow-sm'
+                  : 'text-white hover:text-white/80'
               }`}
             >
               All ({SHELF_BOOKS.length})
@@ -38,10 +38,10 @@ export const BookReadingsSection: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('Reading')}
-              className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
+              className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === 'Reading'
-                  ? 'bg-white text-black shadow-md'
-                  : 'text-white/80 hover:text-white'
+                  ? 'bg-white text-[#111116] shadow-sm'
+                  : 'text-white hover:text-white/80'
               }`}
             >
               Reading (2)
@@ -49,10 +49,10 @@ export const BookReadingsSection: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('Finished')}
-              className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer ${
+              className={`px-4 py-1.5 text-xs font-bold rounded-full transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === 'Finished'
-                  ? 'bg-white text-black shadow-md'
-                  : 'text-white/80 hover:text-white'
+                  ? 'bg-white text-[#111116] shadow-sm'
+                  : 'text-white hover:text-white/80'
               }`}
             >
               Finished (6)
@@ -65,38 +65,36 @@ export const BookReadingsSection: React.FC = () => {
           {filteredBooks.map((book) => (
             <div
               key={book.id}
-              className="glass-card-pop group relative rounded-2xl p-4 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(255,255,255,0.08)]"
+              className="vibrant-card-ink group rounded-2xl p-4 flex flex-col justify-between"
             >
               {/* Actual Book Cover from Hasib's Bookshelf */}
-              <div className="relative aspect-[3/4.2] w-full rounded-xl overflow-hidden shadow-2xl mb-4 border border-white/25 bg-black flex items-center justify-center select-none group-hover:border-white/50 transition-colors">
+              <div className="relative aspect-[3/4.2] w-full rounded-xl overflow-hidden mb-4 border border-white/20 bg-black flex items-center justify-center select-none">
                 <img
                   src={book.coverImage}
                   alt={`${book.title} cover`}
-                  className="w-full h-full object-cover filter contrast-105 group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
                   loading="lazy"
                 />
-                
-                {/* Subtle sheen highlight on top edge */}
-                <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none" />
               </div>
 
-              {/* Title, Author & White-Only Status Tag */}
+              {/* Title, Author & White-Only Status Label */}
               <div className="flex flex-col justify-between flex-1">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-white border border-white/30">
+                <div className="mb-1.5">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-white">
                     {book.status}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-white tracking-tight leading-snug line-clamp-2">
+                  <h3 className="font-display text-sm sm:text-base font-bold text-white tracking-tight leading-snug line-clamp-2">
                     {book.title}
                   </h3>
-                  <p className="text-xs text-white/70 mt-1 font-medium">
+                  <p className="text-xs text-white/75 mt-1 font-medium">
                     {book.author}
                   </p>
                   {book.subtitle && (
-                    <p className="text-[11px] text-white/50 mt-0.5 line-clamp-1 italic">
+                    <p className="text-[11px] text-white/55 mt-0.5 line-clamp-1 italic">
                       {book.subtitle}
                     </p>
                   )}

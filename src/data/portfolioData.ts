@@ -1,3 +1,7 @@
+import dependencyTrapImg from '../assets/images/dependency_trap_project_1794399734953.jpg';
+import writeOwnStoryImg from '../assets/images/write_own_story_film_1794399736139.jpg';
+import hasibPortraitImg from '../assets/images/hasib_zia_portrait_1794397910246.jpg';
+
 export interface Project {
   id: string;
   title: string;
@@ -11,7 +15,9 @@ export interface Project {
   description: string;
   highlights: string[];
   liveUrl?: string;
+  liveLabel?: string;
   notionUrl?: string;
+  accentColor: string;
 }
 
 export interface Award {
@@ -74,16 +80,18 @@ export const PROJECTS: Project[] = [
     category: "Economics",
     year: "2025",
     role: "Lead Researcher",
-    image: "/src/assets/images/dependency_trap_project_1794399734953.jpg",
+    image: dependencyTrapImg,
     summary: "Senior Young Economist of the Year overall national winning research and Central Statistics Office Best Use of Data project examining multinational corporation tax concentration and regional economic disparities in Ireland.",
-    description: "An empirical investigation analyzing the double edged nature of multinational investment in Ireland. Explores how extreme tax reliance on a small cluster of global firms creates revenue vulnerability alongside regional imbalances.",
+    description: "An empirical investigation analysing the double edged nature of multinational investment in Ireland. Explores how extreme tax reliance on a small cluster of global firms creates revenue vulnerability alongside regional imbalances.",
     highlights: [
       "All Island Senior Young Economist of the Year Overall Winner 2025",
       "Central Statistics Office Award for Best Use of Data",
-      "Analyzed corporation tax concentration and foreign direct investment flows"
+      "Analysed corporation tax concentration and foreign direct investment flows"
     ],
     liveUrl: "https://canva.link/xm501l95a9weg52",
-    notionUrl: "https://mirhasibullahzia.notion.site/The-Dependency-Trap-How-Ireland-s-Reliance-on-Multinationals-Deepens-Economic-Imbalances-1927b9d6466e8063bfa9cf89a2cbb501"
+    liveLabel: "Canva Deck",
+    notionUrl: "https://mirhasibullahzia.notion.site/The-Dependency-Trap-How-Ireland-s-Reliance-on-Multinationals-Deepens-Economic-Imbalances-1927b9d6466e8063bfa9cf89a2cbb501",
+    accentColor: "#1E4EE0"
   },
   {
     id: "write-your-own-story",
@@ -92,16 +100,38 @@ export const PROJECTS: Project[] = [
     category: "Film",
     year: "2025",
     role: "Director and Screenwriter",
-    image: "/src/assets/images/write_own_story_film_1794399736139.jpg",
+    image: writeOwnStoryImg,
     youtubeId: "dXlV3DuKn_k",
     summary: "Award nominated short film exploring adolescent isolation and the emotional impact of social media screen culture on young people in Ireland.",
-    description: "A student led short film examining real world connection versus online isolation. Nominated by the Fresh Film Festival and featured on regional and national media including Southeast Radio.",
+    description: "A student led short film examining real world connection versus online isolation. Nominated by the Fresh Film Festival due to my passion for creativity and communications, and featured on Southeast Radio.",
     highlights: [
       "Nominated by the Fresh Film Festival 2025",
       "Featured on Southeast Radio",
       "Focuses on youth mental health and authentic connection"
     ],
-    liveUrl: "https://www.youtube.com/watch?v=dXlV3DuKn_k"
+    liveUrl: "https://www.youtube.com/watch?v=dXlV3DuKn_k",
+    liveLabel: "Watch on YouTube",
+    accentColor: "#FF5D3A"
+  },
+  {
+    id: "public-speaking-champion",
+    title: "National Public Speaking Champion",
+    subtitle: "Banning Social Media for Under 16s Across Ireland",
+    category: "Public Speaking",
+    year: "2024",
+    role: "National Winner",
+    image: hasibPortraitImg,
+    youtubeId: "GvxdOPbgXNg",
+    summary: "National public speaking champion on banning social media for under 16s in the whole country out of 2000 participants in the Europe Direct competition.",
+    description: "Winning national address presented at Europe Direct Ireland examining digital regulation, algorithmic influence, and protecting teenage wellbeing across Ireland.",
+    highlights: [
+      "First place out of 2000 participants nationwide",
+      "Profiled by the Irish Independent",
+      "Delivered live before national adjudicators"
+    ],
+    liveUrl: "https://www.independent.ie/county/wexford/wexford-district/likes-lies-and-legal-limits-how-this-student-won-national-title-for-speech-on-social-medias-influence-on-teenagers/a/122691349.html",
+    liveLabel: "Irish Independent Profile",
+    accentColor: "#111116"
   }
 ];
 
@@ -212,7 +242,7 @@ export const SHELF_BOOKS: BookItem[] = [
   {
     id: "book-2",
     title: "End Times",
-    subtitle: "Elites, Counter-Elites and the Path of Political Disintegration",
+    subtitle: "Elites, Counter Elites and the Path of Political Disintegration",
     author: "Peter Turchin",
     status: "Reading",
     coverImage: "/books/book_end_times.jpg"
@@ -261,4 +291,3 @@ export const SHELF_BOOKS: BookItem[] = [
     coverImage: "/books/book_the_stranger.jpg"
   }
 ];
-

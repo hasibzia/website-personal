@@ -1,32 +1,26 @@
 import React, { useState } from 'react';
-import { 
-  Mail, 
-  Linkedin, 
-  Instagram, 
-  Menu, 
-  X, 
-  FolderKanban, 
-  Trophy, 
-  GraduationCap, 
-  FileText, 
-  BookOpen 
-} from 'lucide-react';
+import { Mail, Menu, X, FileText } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface HeaderProps {
   onOpenContact: () => void;
   onNavigate: (sectionId: string) => void;
+  onOpenCV: () => void;
+  activePage: 'home' | 'cv';
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenContact, onNavigate }) => {
+export const Header: React.FC<HeaderProps> = ({
+  onOpenContact,
+  onNavigate,
+  onOpenCV,
+  activePage,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { label: 'Projects', id: 'projects', icon: FolderKanban },
-    { label: 'Awards', id: 'awards', icon: Trophy },
-    { label: 'Research', id: 'research', icon: GraduationCap },
-    { label: 'Curriculum Vitae', id: 'cv', icon: FileText },
-    { label: 'Readings', id: 'readings', icon: BookOpen },
+    { label: 'Work', id: 'projects' },
+    { label: 'Awards', id: 'awards' },
+    { label: 'Research', id: 'research' },
   ];
 
   const handleNavClick = (id: string) => {
@@ -34,68 +28,61 @@ export const Header: React.FC<HeaderProps> = ({ onOpenContact, onNavigate }) => 
     setMobileMenuOpen(false);
   };
 
+  const handleCVClick = () => {
+    onOpenCV();
+    setMobileMenuOpen(false);
+  };
+
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-2xl bg-black/90 border-b border-white/20 shadow-[0_4px_30px_rgba(0,0,0,0.9)] transition-all">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 w-full bg-[#1E4EE0]/95 backdrop-blur-md border-b-2 border-[#111116] transition-colors">
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
         
-        {/* Brand: Clean Wordmark without secondary span tag */}
+        {/* Zone 1: Brand Wordmark */}
         <button 
           onClick={() => handleNavClick('hero')}
-          className="text-lg font-bold tracking-tight text-white hover:text-white/90 transition-colors whitespace-nowrap shrink-0 flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-sm"
+          className="font-display text-xl font-extrabold tracking-tight text-white hover:text-[#D2FD51] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2FD51] rounded-sm"
         >
-          <span>{PERSONAL_INFO.name}</span>
+          {PERSONAL_INFO.name}
         </button>
 
-        {/* Navigation Links: Rounded Pill Buttons with Standout Icons */}
-        <nav className="hidden lg:flex items-center gap-2.5">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button 
-                key={item.id}
-                onClick={() => handleNavClick(item.id)} 
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/20 hover:border-white/45 text-white/90 hover:text-white transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 text-xs font-semibold shadow-[0_2px_10px_rgba(255,255,255,0.03)]"
-              >
-                <Icon className="w-3.5 h-3.5 text-white" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
+        {/* Zone 2: Clean Single-Line Navigation Links */}
+        <nav className="hidden md:flex items-center gap-7">
+          {navItems.map((item) => (
+            <button 
+              key={item.id}
+              onClick={() => handleNavClick(item.id)} 
+              className="text-sm font-semibold text-white/95 hover:text-[#D2FD51] hover:underline underline-offset-8 decoration-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2FD51] rounded-sm"
+            >
+              {item.label}
+            </button>
+          ))}
         </nav>
 
-        {/* Social & Contact */}
+        {/* Zone 3: Curriculum Vitae & Contact Side-by-Side */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <a
-            href={PERSONAL_INFO.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Hasib Zia LinkedIn Profile"
-            className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-colors border border-white/20 hover:border-white/40"
+          <button
+            onClick={handleCVClick}
+            className={`hidden sm:flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold rounded-full cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2FD51] ${
+              activePage === 'cv'
+                ? 'vibrant-btn-primary'
+                : 'vibrant-btn-secondary'
+            }`}
           >
-            <Linkedin className="w-4 h-4" />
-          </a>
-
-          <a
-            href={PERSONAL_INFO.socials.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Hasib Zia Instagram Profile"
-            className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-colors border border-white/20 hover:border-white/40"
-          >
-            <Instagram className="w-4 h-4" />
-          </a>
+            <FileText className="w-3.5 h-3.5 text-[#111116]" />
+            <span>Curriculum Vitae</span>
+          </button>
 
           <button
             onClick={onOpenContact}
-            className="flex items-center gap-2 px-4 py-1.5 text-xs font-semibold text-black bg-white hover:bg-neutral-200 border border-white rounded-full transition-all shadow-[0_2px_15px_rgba(255,255,255,0.2)] cursor-pointer whitespace-nowrap font-bold"
+            className="vibrant-btn-primary flex items-center gap-2 px-4 py-2 text-xs font-extrabold rounded-full cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <Mail className="w-3.5 h-3.5 text-black" />
+            <Mail className="w-3.5 h-3.5 text-[#111116]" />
             <span>Contact</span>
           </button>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-white/90 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+            className="md:hidden p-2 text-white hover:text-[#D2FD51] rounded-lg hover:bg-white/10 transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -104,40 +91,27 @@ export const Header: React.FC<HeaderProps> = ({ onOpenContact, onNavigate }) => 
 
       </div>
 
+      {/* Mobile Dropdown Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden px-6 py-4 bg-black/95 border-b border-white/20 flex flex-col gap-2.5 text-sm font-semibold text-white">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-left text-white transition-colors cursor-pointer"
-              >
-                <Icon className="w-4 h-4 text-white" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Mobile visible navigation quick bar with rounded pills */}
-      <div className="lg:hidden flex items-center gap-2 px-4 py-2.5 overflow-x-auto border-t border-white/15 bg-white/[0.04] text-xs font-medium text-white/90 whitespace-nowrap no-scrollbar">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          return (
+        <div className="md:hidden px-6 py-4 bg-[#111116] border-b-2 border-[#D2FD51] flex flex-col gap-2 text-sm font-bold text-white">
+          {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNavClick(item.id)}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/20 text-white hover:bg-white/15 transition-colors shrink-0 text-[11px] font-semibold"
+              className="py-2.5 text-left text-white hover:text-[#D2FD51] transition-colors cursor-pointer border-b border-white/15"
             >
-              <Icon className="w-3 h-3 text-white" />
-              <span>{item.label}</span>
+              {item.label}
             </button>
-          );
-        })}
-      </div>
+          ))}
+          <button
+            onClick={handleCVClick}
+            className="py-2.5 text-left text-[#D2FD51] hover:text-white transition-colors cursor-pointer flex items-center gap-2"
+          >
+            <FileText className="w-4 h-4" />
+            <span>Curriculum Vitae</span>
+          </button>
+        </div>
+      )}
     </header>
   );
 };
