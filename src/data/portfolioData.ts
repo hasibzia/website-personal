@@ -1,4 +1,3 @@
-import dependencyTrapImg from '../assets/images/dependency_trap_project_1794399734953.jpg';
 import writeOwnStoryImg from '../assets/images/write_own_story_film_1794399736139.jpg';
 import hasibPortraitImg from '../assets/images/hasib_zia_portrait_1794397910246.jpg';
 

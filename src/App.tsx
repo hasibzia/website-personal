@@ -11,31 +11,37 @@ import { Footer } from './components/Footer';
 export default function App() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [activePage, setActivePage] = useState<'home' | 'cv'>(() =>
-    window.location.hash === '#/cv' || window.location.pathname === '/cv' ? 'cv' : 'home'
+    window.location.pathname === '/cv' || window.location.hash === '#/cv' ? 'cv' : 'home'
   );
 
   useEffect(() => {
-    const handleHashChange = () => {
-      if (window.location.hash === '#/cv') {
+    const syncRoute = () => {
+      if (window.location.pathname === '/cv' || window.location.hash === '#/cv') {
         setActivePage('cv');
         window.scrollTo({ top: 0, behavior: 'auto' });
       } else {
         setActivePage('home');
       }
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
 
   const handleOpenCV = () => {
-    window.location.hash = '#/cv';
+    if (window.location.pathname !== '/cv') {
+      window.history.pushState(null, '', '/cv');
+    }
     setActivePage('cv');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBackHome = () => {
-    if (window.location.hash === '#/cv') {
-      window.location.hash = '';
+    if (window.location.pathname !== '/' || window.location.hash) {
+      window.history.pushState(null, '', '/');
     }
     setActivePage('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -43,9 +49,7 @@ export default function App() {
 
   const handleNavigate = (sectionId: string) => {
     if (activePage !== 'home') {
-      if (window.location.hash === '#/cv') {
-        window.location.hash = '';
-      }
+      window.history.pushState(null, '', '/');
       setActivePage('home');
       setTimeout(() => {
         const el = document.getElementById(sectionId);
