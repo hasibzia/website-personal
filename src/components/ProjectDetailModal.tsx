@@ -99,7 +99,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 src={project.image}
                 alt={project.title}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className={`w-full h-full object-cover ${project.imagePosition || 'object-[50%_15%]'}`}
               />
             )}
           </div>

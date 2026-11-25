@@ -10,6 +10,7 @@ export interface Project {
   year: string;
   role: string;
   image: string;
+  imagePosition?: string;
   youtubeId?: string;
   summary: string;
   description: string;
@@ -43,9 +44,12 @@ export interface Publication {
   subtitle: string;
   venue: string;
   year: string;
+  disciplineLabel?: string;
   summary: string;
-  notionUrl: string;
-  canvaUrl: string;
+  notionUrl?: string;
+  canvaUrl?: string;
+  fileUrl?: string;
+  accessLabel?: string;
 }
 
 export interface BookItem {
@@ -80,18 +84,40 @@ export const PROJECTS: Project[] = [
     category: "Economics",
     year: "2025",
     role: "Lead Researcher",
-    image: dependencyTrapImg,
-    summary: "Senior Young Economist of the Year overall national winning research and Central Statistics Office Best Use of Data project examining multinational corporation tax concentration and regional economic disparities in Ireland.",
+    image: "/assets/aistudio/HASIB_4cfac66d.png",
+    imagePosition: "object-[50%_15%]",
+    summary: "Senior Young Economist of the Year overall national winning research examining multinational corporation tax concentration and regional economic disparities in Ireland.",
     description: "An empirical investigation analysing the double edged nature of multinational investment in Ireland. Explores how extreme tax reliance on a small cluster of global firms creates revenue vulnerability alongside regional imbalances.",
     highlights: [
       "All Island Senior Young Economist of the Year Overall Winner 2025",
-      "Central Statistics Office Award for Best Use of Data",
-      "Analysed corporation tax concentration and foreign direct investment flows"
+      "Analysed corporation tax concentration and foreign direct investment flows",
+      "Presented at the Young Economist of the Year National Awards"
     ],
     liveUrl: "https://canva.link/xm501l95a9weg52",
     liveLabel: "Canva Deck",
     notionUrl: "https://mirhasibullahzia.notion.site/The-Dependency-Trap-How-Ireland-s-Reliance-on-Multinationals-Deepens-Economic-Imbalances-1927b9d6466e8063bfa9cf89a2cbb501",
     accentColor: "#1E4EE0"
+  },
+  {
+    id: "best-use-of-irish-data",
+    title: "Best Use of Irish Data",
+    subtitle: "Central Statistics Office National Special Award",
+    category: "Economics & Data",
+    year: "2025",
+    role: "Lead Researcher",
+    image: "/assets/aistudio/896841763_1625165539410925_1180019562938261349_n_4c1bd788.jpg",
+    imagePosition: "object-[50%_48%]",
+    summary: "Conferred by the Central Statistics Office Ireland for rigorous and transparent application of Irish open datasets to evaluate multinational concentration and regional economic imbalance.",
+    description: "National special recognition awarded at the Central Statistics Office Awards Ceremony 2025 for leveraging official Irish economic, tax, and regional datasets in empirical public policy research.",
+    highlights: [
+      "Central Statistics Office Award for Best Use of Data 2025",
+      "Recognised at the CSO Awards Ceremony 2025",
+      "Built on open national economic and foreign direct investment data"
+    ],
+    liveUrl: "https://www.cso.ie/en/interactivezone/competitionsandawards/csoawardsceremony/csoawardsceremony2025/",
+    liveLabel: "CSO Ceremony",
+    notionUrl: "https://mirhasibullahzia.notion.site/The-Dependency-Trap-How-Ireland-s-Reliance-on-Multinationals-Deepens-Economic-Imbalances-1927b9d6466e8063bfa9cf89a2cbb501",
+    accentColor: "#111116"
   },
   {
     id: "write-your-own-story",
@@ -224,9 +250,20 @@ export const RESEARCH_ITEMS: Publication[] = [
     subtitle: "How Ireland's Reliance on Multinationals Deepens Economic Imbalances",
     venue: "Young Economist of the Year Overall Winner",
     year: "2025",
+    disciplineLabel: "Primary Economic Research",
     summary: "An investigation into Ireland's economic structure, examining how heavy corporation tax reliance on a small number of global multinationals creates national revenue vulnerability and widens regional disparity between urban hubs and rural areas.",
     notionUrl: "https://mirhasibullahzia.notion.site/The-Dependency-Trap-How-Ireland-s-Reliance-on-Multinationals-Deepens-Economic-Imbalances-1927b9d6466e8063bfa9cf89a2cbb501",
     canvaUrl: "https://canva.link/xm501l95a9weg52"
+  },
+  {
+    id: "res-2",
+    title: "Barriers to adoption of 3D printing for the manufacturing of biomedical devices",
+    subtitle: "Biomedical Engineering Research",
+    venue: "Biomedical Research",
+    year: "2025",
+    disciplineLabel: "Biomedical Research",
+    summary: "An investigation into the technical, regulatory, and manufacturing barriers shaping the adoption of 3D printing for biomedical devices.",
+    accessLabel: "Access"
   }
 ];
 
